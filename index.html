@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test Logs, Diagnosis and Hardening</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="saa-header">
+  <div class="saa-brand">
+    <img src="assets/logo-mark.webp" alt="">
+    <span>SWIFT&nbsp;AI&nbsp;ACADEMY</span>
+  </div>
+</header>
+<div class="topbar" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <span class="badge-pill"><span class="dot"></span>Reading · Test and Harden It</span>
+    <div class="meta">Section 4.2 Test and Harden It · Reading · AAI-E-MC4-S02-READ01</div>
+    <h1>Test Logs, Diagnosis and Hardening</h1>
+    <p class="lead">When your method gives a wrong output, find the cause before you change anything. Test it on three different inputs, keep every result, and write down when the method must not be used.</p>
+    <div class="facts">
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 45 minutes</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>3 worked test logs</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M8 3v4M16 3v4"/></svg>7 fault types</span>
+    </div>
+    <button type="button" class="btn start" id="startBtn">Start reading
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="cover-hint">Reading material · your checklist saves on this device as you go</p>
+  </div>
+</section>
+
+<main class="wrap deck" id="deck" hidden>
+
+  <!-- 0: words + contents -->
+  <section class="card lane page" aria-labelledby="laneH">
+    <h2 id="laneH" class="h3">Words used on this page</h2>
+    <dl class="words">
+      <dt>Test log</dt><dd>A table where you write down every test run and its result, including the ones that failed.</dd>
+      <dt>Standard</dt><dd>Your &ldquo;good&rdquo; line: what a correct output must look like.</dd>
+      <dt>Fault</dt><dd>The cause of a wrong output.</dd>
+      <dt>Re-run</dt><dd>Running the same input again after one change, to see if the change worked.</dd>
+      <dt>Limits</dt><dd>The inputs and situations where the method must not be used.</dd>
+    </dl>
+    <p class="hint" style="margin-top:1.1rem">Tap a step below to jump straight to it, or use Next to go in order.</p>
+    <nav class="plan" aria-label="Jump to a section">
+      <ol>
+        <li><button type="button" class="plan-link" data-goto="1"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>Test it on real examples</button></li>
+        <li><button type="button" class="plan-link" data-goto="2"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>Find the fault, not the retry</button></li>
+        <li><button type="button" class="plan-link" data-goto="3"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></span>Name the fault</button></li>
+        <li><button type="button" class="plan-link" data-goto="4"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>The correction cycle</button></li>
+        <li><button type="button" class="plan-link" data-goto="5"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Write the limits</button></li>
+      </ol>
+    </nav>
+  </section>
+
+  <!-- 1: worked example -->
+  <section class="step page" aria-labelledby="g1">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+      <h2 id="g1">Test it on real examples</h2>
+    </div>
+    <p>Imran is an ITI Electrician trainee. In Section 4.1 he built a method for his weekly consumables summary. The standard says: every balance matches the stock sheet, and every low item is marked.</p>
+    <p>He did not test it on three easy weeks. He chose three inputs that were <strong>different on purpose</strong>, including one incomplete input. All the data is made up for practice.</p>
+    <div class="tests" id="tests"></div>
+    <p class="hint" style="margin-top:1.1rem">Notice two things. Imran did not simply run Tests 2 and 3 again and hope. And the failed results are still in his log, next to the fixes.</p>
+  </section>
+
+  <!-- 2: find the fault -->
+  <section class="step page" aria-labelledby="g2">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>
+      <h2 id="g2">Find the fault, not the retry</h2>
+    </div>
+    <p>Running the same input again until the output looks right proves nothing. The tool may get lucky once, then fail next week. A retry hides the problem. A diagnosis finds it.</p>
+    <div class="rule-box">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/><path d="M10.3 3.9L2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <p>Always keep the failed run in your log. It shows what went wrong, what you changed, and that the change worked. A log with only passes is not believable.</p>
+    </div>
+    <h3 class="sub">The fields in a test log</h3>
+    <p class="hint">Every row records eight things:</p>
+    <ul class="rot-list">
+      <li><b>Input condition</b> &mdash; normal, incomplete or unusual</li>
+      <li><b>Output</b> &mdash; what the tool actually produced</li>
+      <li><b>Standard</b> &mdash; what a correct output must look like</li>
+      <li><b>Result</b> &mdash; pass or fail</li>
+      <li><b>Fault</b> &mdash; the cause of a wrong output</li>
+      <li><b>Correction</b> &mdash; the one change you made</li>
+      <li><b>Re-run result</b> &mdash; did the same input pass after the change</li>
+      <li><b>Decision</b> &mdash; accept, revise, restrict or retire</li>
+    </ul>
+  </section>
+
+  <!-- 3: name the fault + practice -->
+  <section class="step page" aria-labelledby="g3">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+      <h2 id="g3">Name the fault</h2>
+    </div>
+    <p>Before you change anything, ask: where did this go wrong? Most faults fall into one of seven types.</p>
+    <div class="faults" id="faults"></div>
+    <h3 class="sub">Practise naming a fault</h3>
+    <div class="card practice" id="practice" aria-live="polite"></div>
+  </section>
+
+  <!-- 4: correction cycle -->
+  <section class="step page" aria-labelledby="g4">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+      <h2 id="g4">The correction cycle</h2>
+    </div>
+    <ol class="proto">
+      <li><div><h3>Evidence</h3><p>Look at the failed output and the standard.</p></div></li>
+      <li><div><h3>Name it</h3><p>Choose the fault type.</p></div></li>
+      <li><div><h3>One change</h3><p>Change only one thing.</p></div></li>
+      <li><div><h3>Re-run</h3><p>Use the same input, then earlier inputs too.</p></div></li>
+      <li><div><h3>Decide</h3><p>Accept, revise, restrict or retire.</p></div></li>
+    </ol>
+    <div class="rule-box">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/><path d="M10.3 3.9L2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <p>Change <strong>one thing at a time</strong>. If you change three things together, you will not know which one fixed it. And never change the standard after you see the result &mdash; that only makes a failure look like a pass.</p>
+    </div>
+    <h3 class="sub">Four decisions</h3>
+    <div class="decisions">
+      <div class="dcard"><b>Accept</b>It meets the standard on every test.</div>
+      <div class="dcard"><b>Revise</b>Make another single change and test again.</div>
+      <div class="dcard"><b>Restrict</b>Use it, but not for certain inputs.</div>
+      <div class="dcard"><b>Retire</b>Stop using it for this task.</div>
+    </div>
+  </section>
+
+  <!-- 5: limits + checklist -->
+  <section class="step page" aria-labelledby="g5">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+      <h2 id="g5">Write the limits</h2>
+    </div>
+    <p>A hardened method says clearly when it must not be used. Use four short lines. Here is Imran&rsquo;s:</p>
+    <div class="card limits">
+      <dl>
+        <dt>Do not use for</dt><dd>Items not on the approved item list, or sheets from another workshop.</dd>
+        <dt>Stop if</dt><dd>A count or unit is missing, or the sheet has any names or phone numbers.</dd>
+        <dt>A person checks</dt><dd>Imran checks every &ldquo;Reorder&rdquo; and &ldquo;Possible duplicate&rdquo; line against the stock sheet before it goes to the instructor.</dd>
+        <dt>Escalate to</dt><dd>The workshop instructor, who decides what to reorder.</dd>
+      </dl>
+    </div>
+
+    <div class="esc">
+      <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>This part must be passed on its own</h3>
+      <p style="margin:0">In the assessment, testing and diagnosis are checked separately. Strong work in other parts cannot make up for a missing test log or missing limits.</p>
+    </div>
+
+    <div class="card callout" style="margin-top:1.4rem">
+      <svg class="i try-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+      <div>
+        <h3>Try this</h3>
+        <p style="margin:0">Take your method from Section 4.1. Plan three test inputs: one normal, one incomplete and one unusual. Write one line for each that says how it is different. Do not run them yet.</p>
+      </div>
+    </div>
+
+    <div class="card callout gold" style="margin-top:1rem">
+      <svg class="i try-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div style="width:100%">
+        <h3>Check before use</h3>
+        <ul class="ticks" id="checklist">
+          <li><label><input type="checkbox"><span>My three test inputs are different on purpose, and one is incomplete or unusual.</span></label></li>
+          <li><label><input type="checkbox"><span>All test inputs are made up or approved, with no personal data.</span></label></li>
+          <li><label><input type="checkbox"><span>Failed runs stay in my log.</span></label></li>
+          <li><label><input type="checkbox"><span>Each fault is named before I change anything.</span></label></li>
+          <li><label><input type="checkbox"><span>I changed one thing at a time and re-ran the same input.</span></label></li>
+          <li><label><input type="checkbox"><span>My standard did not change after I saw the results.</span></label></li>
+          <li><label><input type="checkbox"><span>My limits say what to exclude, when to stop, who checks, and who to escalate to.</span></label></li>
+        </ul>
+        <p class="status" id="status" aria-live="polite">0 of 7 checked</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6: done -->
+  <section class="page done-page">
+    <div class="done-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <h2>Recap</h2>
+    <ol class="recap">
+      <li>Test on three different inputs, including one incomplete or unusual one.</li>
+      <li>Log every run against the standard, and keep the failed runs.</li>
+      <li>Name the fault before you change anything. Do not just retry.</li>
+      <li>Make one change, re-run the same input, then decide.</li>
+      <li>Write the limits: what to exclude, when to stop, who checks, who decides.</li>
+    </ol>
+    <button type="button" class="btn ghost" id="restartBtn">Back to the start screen</button>
+    <footer class="colophon">
+      <dl>
+        <dt>Segment</dt><dd class="mono">AAI-E-MC4-S02-READ01</dd>
+        <dt>Module</dt><dd>AAI-E-MC4 &middot; Section 4.2 Test and Harden It</dd>
+        <dt>Type</dt><dd>Reading Material &middot; Theory &middot; 0.75 hours</dd>
+        <dt>Mapped criteria</dt><dd class="mono">PC 3.1 to 3.6</dd>
+        <dt>Non-compensatory</dt><dd>Yes, Element 3</dd>
+      </dl>
+      <p>All names, tools and data in the examples are fictional. Swift AI Academy &middot; Draft for review</p>
+    </footer>
+  </section>
+
+</main>
+
+<footer class="deck-foot" id="deckFoot" hidden>
+  <button type="button" class="navbtn back" id="backBtn">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back
+  </button>
+  <div class="deck-progress">
+    <div class="bar"><div class="fill" id="deckFill"></div></div>
+    <span id="deckCount">1 / 7</span>
+  </div>
+  <button type="button" class="navbtn next" id="nextBtn">
+    Next
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
